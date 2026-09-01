@@ -1,1 +1,3 @@
-/* You can add global styles to this file, and also import other style files */
+// Application styles are defined by the root component in app/app.scss.
+// Vendor icon font remains global so Angular can bundle and hot-reload it.
+@import "devicon/devicon.min.css";

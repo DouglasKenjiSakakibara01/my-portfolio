@@ -1,0 +1,942 @@
+:root {
+  --ink: #080a0f;
+  --panel: #10131b;
+  --paper: #f2efe8;
+  --text: #f5f3ed;
+  --muted: #9da2ad;
+  --acid: #c7ff45;
+  --violet: #9a82ff;
+  --orange: #ff835c;
+  --max: 1180px;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--ink);
+  color: var(--text);
+  font:
+    16px/1.65 "Segoe UI Variable Text",
+    "Aptos",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: inherit;
+}
+.skip-link {
+  position: fixed;
+  left: 12px;
+  top: 8px;
+  z-index: 100;
+  transform: translateY(-150%);
+  padding: 8px 14px;
+  background: var(--acid);
+  color: #080a0f;
+}
+.skip-link:focus {
+  transform: none;
+}
+.section-shell {
+  width: min(calc(100% - 48px), var(--max));
+  margin-inline: auto;
+}
+.site-header {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  z-index: 50;
+  width: min(calc(100% - 48px), var(--max));
+  height: 64px;
+  padding: 0 10px 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  background: rgba(20, 23, 31, 0.86);
+  border-radius: 18px;
+  box-shadow: 0 14px 50px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(20px);
+  transform: translateX(-50%);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: var(--acid);
+  color: var(--ink);
+  font:
+    700 10px "Cascadia Code",
+    "Consolas",
+    monospace;
+  transform: rotate(-4deg);
+}
+.main-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 23px;
+  margin-left: auto;
+}
+.main-nav a {
+  text-decoration: none;
+  color: #b9bdc6;
+  font-size: 12px;
+  font-weight: 600;
+}
+.main-nav a:hover {
+  color: var(--acid);
+}
+.language-toggle {
+  display: flex;
+  padding: 4px;
+  background: #080a0f;
+  border-radius: 12px;
+}
+.language-toggle button {
+  width: 36px;
+  height: 30px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #777d89;
+  font:
+    700 10px "Cascadia Code",
+    "Consolas",
+    monospace;
+  cursor: pointer;
+}
+.language-toggle button.active {
+  background: var(--paper);
+  color: var(--ink);
+}
+.menu-button {
+  display: none;
+  margin-left: auto;
+  padding: 10px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+}
+.menu-button span {
+  display: block;
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+}
+.menu-button span + span {
+  margin-top: 6px;
+}
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 70px;
+  padding: 145px 0 110px;
+}
+.eyebrow {
+  margin: 0 0 22px;
+  color: var(--acid);
+  font:
+    600 11px/1.4 "Cascadia Code",
+    "Consolas",
+    monospace;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.hero h1 {
+  margin: 0;
+  font:
+    700 clamp(4rem, 8.7vw, 8.6rem) / 0.82 "Bahnschrift",
+    "Segoe UI Variable Display",
+    sans-serif;
+  letter-spacing: -0.07em;
+  text-transform: uppercase;
+}
+.hero h1 span {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #c9cbd0;
+}
+.role-line {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 30px 0;
+}
+.role-line span {
+  width: 65px;
+  height: 3px;
+  background: var(--violet);
+}
+.role-line strong {
+  font:
+    500 clamp(1.25rem, 2vw, 1.75rem) "Cascadia Code",
+    "Consolas",
+    monospace;
+}
+.social-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+.social-links svg {
+  width: 18px;
+  height: 18px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.social-links .icon-fill {
+  fill: currentColor;
+  stroke: none;
+}
+.hero-social-links {
+  margin-top: 38px;
+}
+.hero-social-links a {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #151923;
+  color: #b9bdc6;
+  font-size: 11px;
+  font-weight: 600;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+.hero-social-links a:hover {
+  transform: translateY(-2px);
+  background: #1c2130;
+  color: var(--acid);
+}
+.hero-visual {
+  min-height: 500px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.visual-disc {
+  width: min(330px, 75vw);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(145deg, var(--violet), #4532a5);
+  box-shadow: 35px 40px 0 rgba(199, 255, 69, 0.85);
+}
+.visual-disc span {
+  font:
+    700 clamp(5rem, 12vw, 9rem) / 1 "Bahnschrift",
+    sans-serif;
+  letter-spacing: -0.12em;
+  transform: translateX(-0.06em);
+}
+.visual-ring {
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.27);
+  border-radius: 50%;
+}
+.ring-a {
+  width: 440px;
+  height: 200px;
+  transform: rotate(35deg);
+}
+.ring-b {
+  width: 190px;
+  height: 470px;
+  transform: rotate(58deg);
+}
+.coordinate {
+  position: absolute;
+  padding: 7px 10px;
+  background: var(--ink);
+  color: var(--acid);
+  font:
+    500 9px "Cascadia Code",
+    "Consolas",
+    monospace;
+}
+.coordinate-a {
+  top: 18%;
+  right: 0;
+}
+.coordinate-b {
+  bottom: 17%;
+  left: 1%;
+}
+.section-transition {
+  height: 78px;
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font:
+    700 13px "Cascadia Code",
+    "Consolas",
+    monospace;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+.transition-a {
+  background: var(--acid);
+  color: var(--ink);
+  transform: skewY(-2deg);
+  margin-block: -25px;
+}
+.transition-a span {
+  font-size: clamp(16px, 3vw, 32px);
+  word-spacing: 30px;
+}
+.transition-b {
+  gap: 28px;
+  background: var(--violet);
+  color: #fff;
+}
+.transition-b i {
+  width: 35%;
+  height: 1px;
+  background: #ffffff66;
+}
+.content-section {
+  padding-block: 130px;
+}
+.section-header {
+  display: grid;
+  grid-template-columns: 170px 1fr auto;
+  align-items: start;
+  margin-bottom: 70px;
+}
+.section-header h2 {
+  grid-column: 2;
+  margin: 0;
+  font:
+    700 clamp(3rem, 6vw, 6rem) / 0.92 "Bahnschrift",
+    "Segoe UI Variable Display",
+    sans-serif;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+}
+.about-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 90px;
+  align-items: start;
+  padding-left: 170px;
+}
+.about-text {
+  margin: 0;
+  color: #d7d9de;
+  font-size: clamp(1.25rem, 2.2vw, 1.8rem);
+  line-height: 1.5;
+}
+.projects-section,
+.experience-section {
+  background: var(--paper);
+  color: var(--ink);
+}
+.section-intro {
+  margin: -45px 0 42px 170px;
+  color: #6d6a65;
+}
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.project-card {
+  min-height: 470px;
+  position: relative;
+  overflow: hidden;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 22px;
+}
+.project-card.featured {
+  background: var(--ink);
+  color: var(--text);
+}
+.project-status {
+  position: absolute;
+  right: 18px;
+  top: 18px;
+  padding: 5px 9px;
+  border-radius: 99px;
+  background: #e9f8c8;
+  color: #3e5413;
+  font:
+    600 8px "Cascadia Code",
+    "Consolas",
+    monospace;
+  text-transform: uppercase;
+}
+.project-status.provisional {
+  background: #fff0c9;
+  color: #7b5710;
+}
+.project-type {
+  margin: 70px 0 13px;
+  color: #716d66;
+  font:
+    600 9px "Cascadia Code",
+    "Consolas",
+    monospace;
+  text-transform: uppercase;
+}
+.featured .project-type {
+  color: #a9aeb9;
+}
+.project-card h3 {
+  margin: 0 0 16px;
+  font:
+    700 clamp(1.6rem, 2.5vw, 2.5rem) / 1 "Bahnschrift",
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+.project-card > p:not(.project-type) {
+  color: #6d6962;
+  font-size: 13px;
+}
+.featured > p:not(.project-type) {
+  color: #aeb3bd;
+}
+.project-card ul {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: auto 0 0;
+  padding: 22px 0 0;
+  list-style: none;
+}
+.project-card li {
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: #efede7;
+  font:
+    500 9px "Cascadia Code",
+    "Consolas",
+    monospace;
+}
+.featured li {
+  background: #1a1f2a;
+}
+.project-shape {
+  height: 70px;
+  position: absolute;
+  right: -15px;
+  bottom: -15px;
+  left: 45%;
+  opacity: 0.25;
+}
+.project-shape i {
+  position: absolute;
+  width: 65px;
+  height: 65px;
+  border: 2px solid var(--violet);
+  border-radius: 50%;
+}
+.project-shape i:nth-child(2) {
+  left: 38px;
+}
+.project-shape i:nth-child(3) {
+  left: 76px;
+}
+.skills-list {
+  margin-left: 170px;
+}
+.skills-list article {
+  display: grid;
+  grid-template-columns: 65px 230px 1fr;
+  align-items: center;
+  min-height: 105px;
+  border-bottom: 1px solid #252a34;
+}
+.skills-list article > span {
+  color: #5d6370;
+  font:
+    500 10px "Cascadia Code",
+    "Consolas",
+    monospace;
+}
+.skills-list h3 {
+  margin: 0;
+  font:
+    600 clamp(1.4rem, 2.4vw, 2.2rem) "Bahnschrift",
+    sans-serif;
+}
+.skills-list p {
+  margin: 0;
+  color: var(--muted);
+}
+.skills-list b {
+  color: var(--violet);
+}
+.review-note {
+  width: fit-content;
+  margin: 32px 0 0 170px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: rgba(255, 131, 92, 0.1);
+  color: #c8a69a;
+  font:
+    500 10px "Cascadia Code",
+    "Consolas",
+    monospace;
+}
+.review-note span {
+  margin-right: 10px;
+  color: var(--orange);
+  text-transform: uppercase;
+}
+.experience-list {
+  margin-left: 170px;
+}
+.experience-list article {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 30px;
+  padding: 35px 0;
+  border-bottom: 1px solid #d8d4cc;
+}
+.period {
+  color: #817d75;
+  font:
+    500 10px "Cascadia Code",
+    "Consolas",
+    monospace;
+}
+.experience-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.experience-title h3 {
+  margin: 0;
+  font:
+    700 clamp(1.6rem, 3vw, 2.6rem) "Bahnschrift",
+    sans-serif;
+}
+.experience-title span {
+  padding: 4px 7px;
+  border-radius: 6px;
+  background: #fff0c9;
+  color: #7b5710;
+  font:
+    600 8px "Cascadia Code",
+    "Consolas",
+    monospace;
+  text-transform: uppercase;
+}
+.experience-list strong {
+  display: block;
+  margin: 7px 0 12px;
+  color: #6043d6;
+  font-size: 12px;
+}
+.experience-list div > p {
+  max-width: 670px;
+  margin: 0;
+  color: #68645e;
+}
+.experience-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 24px;
+}
+.technology-tag {
+  min-height: 36px;
+  padding: 7px 11px 7px 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.72);
+  color: #34313a;
+  box-shadow: 0 1px 0 rgba(8, 10, 15, 0.08);
+  font-size: 11px;
+  font-weight: 600;
+}
+.technology-icon {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  background: rgba(96, 67, 214, 0.1);
+  font-size: 15px;
+}
+.education-layout {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 60px;
+  margin-left: 170px;
+}
+.degree-card {
+  min-height: 360px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  background: var(--violet);
+  color: white;
+}
+.degree-card > span {
+  font:
+    500 10px "Cascadia Code",
+    "Consolas",
+    monospace;
+}
+.degree-card h3 {
+  margin: auto 0 15px;
+  font:
+    700 clamp(2rem, 4vw, 3.5rem) / 1 "Bahnschrift",
+    sans-serif;
+}
+.degree-card p {
+  margin: 0;
+  color: #ddd7ff;
+}
+.certificate-list {
+  max-height: 360px;
+  padding-right: 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--violet) #171b25;
+  scrollbar-width: thin;
+}
+.certificate-list::-webkit-scrollbar {
+  width: 7px;
+}
+.certificate-list::-webkit-scrollbar-track {
+  background: #171b25;
+  border-radius: 99px;
+}
+.certificate-list::-webkit-scrollbar-thumb {
+  background: var(--violet);
+  border-radius: 99px;
+}
+.certificate-list > h3 {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0 0 20px;
+  padding-bottom: 10px;
+  background: var(--ink);
+  font:
+    600 18px "Bahnschrift",
+    sans-serif;
+}
+.certificate-list article {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 15px;
+  padding: 18px 0;
+  border-bottom: 1px solid #252a34;
+}
+.certificate-list article > span {
+  color: #686e7b;
+  font:
+    500 10px "Cascadia Code",
+    "Consolas",
+    monospace;
+}
+.certificate-list strong,
+.certificate-list small {
+  display: block;
+}
+.certificate-list strong {
+  font-size: 14px;
+}
+.certificate-list small {
+  margin-top: 4px;
+  color: var(--muted);
+}
+.site-footer {
+  min-height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.footer-brand strong,
+.footer-brand small {
+  display: block;
+}
+.footer-brand strong {
+  font-size: 13px;
+}
+.footer-brand small {
+  color: var(--muted);
+  font-size: 10px;
+}
+.footer-links {
+  display: flex;
+  gap: 24px;
+}
+.footer-links a {
+  color: var(--muted);
+  font-size: 11px;
+}
+.footer-links a:hover {
+  color: var(--acid);
+}
+.footer-links .back-to-top {
+  padding-left: 14px;
+  color: var(--text);
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(42px);
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (max-width: 950px) {
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 22px;
+    flex-direction: column;
+    align-items: stretch;
+    background: #151922;
+    border-radius: 16px;
+    box-shadow: 0 18px 40px #0007;
+  }
+  .main-nav.is-open {
+    display: flex;
+  }
+  .menu-button {
+    display: block;
+  }
+  .language-toggle {
+    order: 3;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 160px;
+  }
+  .hero-visual {
+    min-height: 430px;
+  }
+  .section-header {
+    grid-template-columns: 110px 1fr auto;
+  }
+  .about-layout,
+  .skills-list,
+  .experience-list,
+  .education-layout {
+    margin-left: 110px;
+    padding-left: 0;
+  }
+  .section-intro,
+  .review-note {
+    margin-left: 110px;
+  }
+  .project-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .project-card:last-child {
+    grid-column: 1/-1;
+    min-height: 390px;
+  }
+}
+@media (max-width: 700px) {
+  .section-shell,
+  .site-header {
+    width: min(calc(100% - 28px), var(--max));
+  }
+  .site-header {
+    top: 10px;
+    height: 58px;
+  }
+  .brand > span:last-child {
+    display: none;
+  }
+  .hero {
+    padding-top: 120px;
+  }
+  .hero h1 {
+    font-size: clamp(3.3rem, 17vw, 6rem);
+  }
+  .hero-visual {
+    min-height: 360px;
+  }
+  .visual-disc {
+    width: 250px;
+  }
+  .ring-a {
+    width: 330px;
+  }
+  .ring-b {
+    height: 350px;
+  }
+  .hero-meta {
+    position: static;
+    margin-top: 55px;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .content-section {
+    padding-block: 90px;
+  }
+  .section-header {
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    margin-bottom: 45px;
+  }
+  .section-header h2 {
+    grid-column: 1/-1;
+    font-size: clamp(2.8rem, 13vw, 5rem);
+  }
+  .about-layout,
+  .skills-list,
+  .experience-list,
+  .education-layout {
+    margin-left: 0;
+  }
+  .section-intro,
+  .review-note {
+    margin-left: 0;
+  }
+  .about-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .facts-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+  .project-card,
+  .project-card:last-child {
+    min-height: 420px;
+    grid-column: auto;
+  }
+  .skills-list article {
+    grid-template-columns: 42px 1fr;
+    gap: 5px;
+    padding: 23px 0;
+  }
+  .skills-list article p {
+    grid-column: 2;
+  }
+  .experience-list article {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .education-layout {
+    grid-template-columns: 1fr;
+  }
+  .transition-a {
+    height: 62px;
+  }
+  .site-footer {
+    padding-block: 35px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+@media (max-width: 430px) {
+  .language-toggle button {
+    width: 31px;
+  }
+  .facts-grid {
+    grid-template-columns: 1fr;
+  }
+  .visual-disc {
+    width: 210px;
+  }
+  .ring-a {
+    width: 285px;
+  }
+  .ring-b {
+    height: 300px;
+  }
+  .coordinate {
+    display: none;
+  }
+  .project-card {
+    min-height: 450px;
+  }
+  .experience-title {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .footer-links {
+    flex-wrap: wrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+body {
+  overflow-x: hidden;
+}
+@media (max-width: 950px) {
+  .language-toggle {
+    order: 0;
+    margin-left: auto;
+  }
+  .menu-button {
+    margin-left: 0;
+  }
+}
+@media (max-width: 700px) {
+  .hero h1 span {
+    font-size: 0.72em;
+    -webkit-text-stroke-width: 1px;
+  }
+}
